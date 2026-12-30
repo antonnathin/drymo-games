@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игры Антона Натхина — Каталог</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #13111c;
+      --card: #1d192b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f6f3ff;
+      --muted: #b5adc9;
+      --accent: #f2b749;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #241d3a 0%, var(--bg) 60%);
+      color: var(--text);
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+    .grid { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .icon { width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex: none; }
+    .info { flex: 1; min-width: 0; }
+    .name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .tag { font-size: 13.5px; color: var(--muted); line-height: 1.35; margin-bottom: 10px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--accent);
+      color: #1a1226;
+    }
+    .btn.sec { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+    .soon {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Игры автора</h1>
+    <p class="sub">Головоломки, карточные и уютные игры для RuStore и ВКонтакте.</p>
+    <div id="grid" class="grid"></div>
+    <div class="soon">Скоро будут ещё игры — новые головоломки уже в разработке.</div>
+  </div>
+  <script>
+    fetch('./catalog.json').then(r => r.json()).then(cat => {
+      const grid = document.getElementById('grid');
+      const games = [...cat.games].sort((a, b) => (b.priority || 0) - (a.priority || 0));
+      for (const g of games) {
+        const rs = g.platforms?.rustore?.live ? `<a class="btn" href="https://www.rustore.ru/catalog/app/${g.platforms.rustore.package}" target="_blank" rel="noopener">RuStore</a>` : '';
+        const vk = g.platforms?.vk?.live ? `<a class="btn sec" href="https://vk.com/app${g.platforms.vk.appId}" target="_blank" rel="noopener">ВКонтакте</a>` : '';
+        if (!rs && !vk) continue;
+        grid.insertAdjacentHTML('beforeend', `
+          <div class="card">
+            <img class="icon" src="./${g.icon}" alt="${g.title}">
+            <div class="info">
+              <div class="name">${g.title}</div>
+              <div class="tag">${g.tagline}</div>
+              <div class="links">${rs}${vk}</div>
+            </div>
+          </div>
+        `);
+      }
+    });
+  </script>
+</body>
+</html>

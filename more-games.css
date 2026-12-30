@@ -1,0 +1,208 @@
+/* Shared cross-promo modal & finish shelf («Другие игры автора»).
+   Theme per game by overriding --mg-* custom properties on :root or .mg-root. */
+
+.mg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--mg-backdrop, rgba(16, 12, 24, 0.72));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+.mg-backdrop.is-open {
+  display: flex;
+}
+
+.mg-dialog {
+  width: 100%;
+  max-width: 420px;
+  max-height: min(86vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--mg-bg, #231b35);
+  color: var(--mg-text, #f7f3ff);
+  border: 1.5px solid var(--mg-border, rgba(255, 255, 255, 0.16));
+  border-radius: var(--mg-radius, 22px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  font-family: var(--mg-font, inherit);
+}
+
+.mg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--mg-divider, rgba(255, 255, 255, 0.1));
+}
+.mg-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--mg-title, var(--mg-text, #f7f3ff));
+}
+.mg-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--mg-border, rgba(255, 255, 255, 0.16));
+  background: var(--mg-surface, rgba(255, 255, 255, 0.08));
+  color: var(--mg-text, #f7f3ff);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.mg-close:active {
+  transform: scale(0.94);
+}
+
+.mg-list {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.mg-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--mg-card-radius, 16px);
+  background: var(--mg-card-bg, rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--mg-card-border, rgba(255, 255, 255, 0.12));
+  text-align: left;
+  width: 100%;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.mg-card:hover {
+  border-color: var(--mg-accent, #f2b749);
+}
+.mg-card:active {
+  transform: scale(0.985);
+}
+
+.mg-icon {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.mg-meta {
+  flex: 1;
+  min-width: 0;
+}
+.mg-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--mg-title, var(--mg-text, #f7f3ff));
+  margin-bottom: 3px;
+}
+.mg-desc {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--mg-muted, rgba(247, 243, 255, 0.74));
+}
+
+.mg-cta {
+  flex: none;
+  padding: 8px 13px;
+  border-radius: 11px;
+  background: var(--mg-accent, #f2b749);
+  color: var(--mg-accent-text, #1b1228);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mg-soon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: var(--mg-card-radius, 16px);
+  background: var(--mg-soon-bg, rgba(255, 255, 255, 0.035));
+  border: 1px dashed var(--mg-border, rgba(255, 255, 255, 0.18));
+  color: var(--mg-muted, rgba(247, 243, 255, 0.74));
+}
+.mg-soon-badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--mg-surface, rgba(255, 255, 255, 0.07));
+  display: grid;
+  place-items: center;
+  color: var(--mg-accent, #f2b749);
+}
+.mg-soon-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mg-text, #f7f3ff);
+  margin-bottom: 2px;
+}
+.mg-soon-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  opacity: 0.82;
+}
+
+/* Inline finish banner (e.g., after beating level 600) */
+.mg-finish {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--mg-card-radius, 16px);
+  background: var(--mg-card-bg, rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--mg-card-border, rgba(255, 255, 255, 0.14));
+  text-align: left;
+}
+.mg-finish-msg {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--mg-text, #f7f3ff);
+}
+.mg-finish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 390px) {
+  .mg-card {
+    padding: 9px 10px;
+    gap: 10px;
+  }
+  .mg-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+  }
+  .mg-cta {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}

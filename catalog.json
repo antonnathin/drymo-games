@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30",
+  "baseUrl": "https://antonnathin.github.io/drymo-games/",
+  "games": [
+    {
+      "id": "arrows",
+      "title": "Стрелки. Пазл",
+      "tagline": "600 уютных головоломок — выведи все стрелки с поля",
+      "icon": "icons/arrows.webp",
+      "priority": 100,
+      "boostFrom": {
+        "tarot": 120,
+        "atelier": 115,
+        "durak": 105
+      },
+      "platforms": {
+        "vk": { "appId": 54801829, "live": true },
+        "ok": { "appId": 512004957387, "live": true },
+        "rustore": { "package": "com.drymo.arrowspuzzle", "live": true }
+      }
+    },
+    {
+      "id": "skanvordy",
+      "title": "Сканворды",
+      "tagline": "600 классических газетных сканвордов на русском",
+      "icon": "icons/skanvordy.webp",
+      "priority": 90,
+      "boostFrom": {
+        "arrows": 115
+      },
+      "platforms": {
+        "vk": { "appId": 0, "live": false },
+        "ok": { "appId": 0, "live": false },
+        "rustore": { "package": "com.drymo.skanvordy", "live": false }
+      }
+    },
+    {
+      "id": "durak",
+      "title": "Дурак",
+      "tagline": "Подкидной и переводной против умных ботов",
+      "icon": "icons/durak.webp",
+      "priority": 85,
+      "boostFrom": {
+        "arrows": 105
+      },
+      "platforms": {
+        "vk": { "appId": 0, "live": false },
+        "ok": { "appId": 0, "live": false },
+        "rustore": { "package": "com.drymo.durak", "live": true }
+      }
+    },
+    {
+      "id": "tarot",
+      "title": "Таро Судьбы",
+      "tagline": "Карта дня, гадания на любовь, будущее и школа Таро",
+      "icon": "icons/tarot.webp",
+      "priority": 60,
+      "platforms": {
+        "vk": { "appId": 54861630, "live": true },
+        "ok": { "appId": 0, "live": false },
+        "rustore": { "package": "com.drymo.tarot", "live": true }
+      }
+    },
+    {
+      "id": "atelier",
+      "title": "Ателье пуговок",
+      "tagline": "Пуговичный пазл-сказка: 120 заказов и уютные комнаты",
+      "icon": "icons/atelier.webp",
+      "priority": 50,
+      "boostFrom": {
+        "tarot": 75
+      },
+      "platforms": {
+        "vk": { "appId": 54844088, "live": false },
+        "ok": { "appId": 0, "live": false },
+        "rustore": { "package": "com.drymo.atelier", "live": true }
+      }
+    }
+  ]
+}
