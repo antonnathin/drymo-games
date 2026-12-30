@@ -134,6 +134,7 @@
 
     function getGames() {
       var plat = effectivePlatform();
+      if (plat === 'ok' && typeof cfg.openOKApp !== 'function') return [];
       var list = (catalog && Array.isArray(catalog.games) ? catalog.games : []).filter(function (g) {
         if (!g || g.id === cfg.currentGameId) return false;
         var p = g.platforms && g.platforms[plat];
@@ -178,7 +179,13 @@
         }
       } catch (_) {}
 
-      if (plat === 'vk' || plat === 'ok') {
+      if (plat === 'ok') {
+        var okId = Number(p.appId);
+        if (okId && typeof cfg.openOKApp === 'function') cfg.openOKApp(okId, game);
+        return;
+      }
+
+      if (plat === 'vk') {
         var appId = Number(p.appId);
         if (!appId) return;
         if (typeof cfg.openVKApp === 'function') {
@@ -189,10 +196,7 @@
           root.vkBridge.send('VKWebAppOpenApp', { app_id: appId }).catch(function () {});
           return;
         }
-        // Fallback only in non-OK web preview
-        if (plat === 'vk') {
-          try { root.open('https://vk.com/app' + appId, '_blank', 'noopener'); } catch (_) {}
-        }
+        try { root.open('https://vk.com/app' + appId, '_blank', 'noopener'); } catch (_) {}
         return;
       }
 
